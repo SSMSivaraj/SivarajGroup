@@ -1,5 +1,6 @@
 import express from "express";
 import multer from "multer";
+<<<<<<< HEAD
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import cookieParser from "cookie-parser";
@@ -134,13 +135,21 @@ router.patch("/admin/page-images/:imageId/status", trustedAdminOrigin, authentic
     res.json({ success: true, data: result.recordset[0], message: "Image status updated" });
   } catch (error) { next(error); }
 });
+=======
+import { getPool, sql } from "../db.js";
+
+const router = express.Router();
+>>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
 
 const DATABASE_TABLE =
   "SVSM_IT.dbo.NW_WebsitePageImages";
 
+<<<<<<< HEAD
 // Includes missing-image responses: never reuse a deleted or replaced BLOB.
 router.use("/page-images", (req, res, next) => { res.set("Cache-Control", "no-store"); next(); });
 
+=======
+>>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
 const MAX_IMAGE_SIZE = 600 * 1024;
 
 const allowedPageCodes = [
@@ -150,7 +159,10 @@ const allowedPageCodes = [
   "TEXTILE", "EDUCATION", "NATURAL_ENERGY", "BRANDS",
   "SPINNING", "KNITTING", "WEAVING", "GARMENTING", "HOME_TEXTILES",
   "COTTON_YARN", "KNITTED_FABRICS", "WOVEN_FABRICS", "GARMENTS",
+<<<<<<< HEAD
   "CREDENTIALS_CERTIFICATIONS", "CREDENTIALS_REWARDS",
+=======
+>>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
 ];
 
 const upload = multer({
@@ -180,8 +192,12 @@ function normalizeCode(value) {
     .replace(/[^A-Z0-9_]/g, "_");
 }
 
+<<<<<<< HEAD
 function identifyImageType(buffer, allowGif = false) {
   if (allowGif && buffer.length >= 13 && ["GIF87a", "GIF89a"].includes(buffer.subarray(0, 6).toString())) return "image/gif";
+=======
+function identifyImageType(buffer) {
+>>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
   if (
     buffer.length >= 12 &&
     buffer.subarray(0, 4).toString() === "RIFF" &&
@@ -318,7 +334,11 @@ router.get(
 
       res.setHeader(
         "Cache-Control",
+<<<<<<< HEAD
         "no-store"
+=======
+        "no-cache"
+>>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
       );
 
       return res.send(image.image_data);
@@ -420,6 +440,7 @@ router.get(
 | image       File
 | altText     Text
 | displayOrder Text
+<<<<<<< HEAD
 | Audit identity comes from the signed-in administrator.
 |
 */
@@ -467,6 +488,16 @@ router.put(
     res.set("Cache-Control", "no-store");
     next();
   },
+=======
+| updatedBy   Text
+|
+*/
+
+router.put(
+  "/page-images/:pageName/:imageKey",
+
+  allowLocalDevelopmentUpload,
+>>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
 
   upload.single("image"),
 
@@ -529,17 +560,25 @@ router.put(
       }
 
       const imageType = identifyImageType(
+<<<<<<< HEAD
         req.file.buffer,
         pageCode === "WELCOME_WAY" && sectionCode === "HEADER_GRAPHICS"
+=======
+        req.file.buffer
+>>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
       );
 
       if (!imageType) {
         return res.status(400).json({
           success: false,
           message:
+<<<<<<< HEAD
             pageCode === "WELCOME_WAY" && sectionCode === "HEADER_GRAPHICS"
               ? "Choose WebP, GIF, PNG or JPEG for the graphics clip"
               : "Only WebP, PNG and JPEG images are supported",
+=======
+            "Only WebP, PNG and JPEG images are supported",
+>>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
         });
       }
 
@@ -571,7 +610,14 @@ router.put(
         });
       }
 
+<<<<<<< HEAD
       const currentUser = req.websiteAdmin.username;
+=======
+      const currentUser =
+        String(req.body.updatedBy || "POSTMAN")
+          .trim()
+          .slice(0, 100);
+>>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
 
       const imageName = String(
         req.file.originalname || "website-image"
@@ -750,7 +796,10 @@ const ALLOWED_PAGE_CODES = new Set([
   "TEXTILE", "EDUCATION", "NATURAL_ENERGY", "BRANDS",
   "SPINNING", "KNITTING", "WEAVING", "GARMENTING", "HOME_TEXTILES",
   "COTTON_YARN", "KNITTED_FABRICS", "WOVEN_FABRICS", "GARMENTS",
+<<<<<<< HEAD
   "CREDENTIALS_CERTIFICATIONS", "CREDENTIALS_REWARDS",
+=======
+>>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
 ]);
 const CONTENT_TABLE = "SVSM_IT.dbo.NW_WebsitePageContent";
 const CONTENT_COLUMNS = `content_id, page_code, section_code, heading, subheading,
@@ -875,7 +924,10 @@ router.delete("/page-content/:pageCode/:sectionCode", validateContentParams, all
 
 router.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
+<<<<<<< HEAD
   if (error.status === 503) return res.status(503).json({ success: false, message: "Administrator sign-in is not configured. Contact your website administrator." });
+=======
+>>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
   console.error(
     "Website API error:",
     error.message
@@ -897,7 +949,11 @@ router.use((error, req, res, next) => {
 
   return res.status(500).json({
     success: false,
+<<<<<<< HEAD
     message: req.path.startsWith("/admin/") ? "Administrator service is temporarily unavailable. Please try again later." : req.path.startsWith("/page-content/")
+=======
+    message: req.path.startsWith("/page-content/")
+>>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
       ? "Unable to process website content"
       : "Unable to access website images",
   });

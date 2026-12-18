@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import imageStyles from '../Framework/FrameworkPage.module.css'
 import EnquiryBanner from '../../Components/EnquiryBanner/EnquiryBanner.jsx'
 import FrameworkSplitHero from '../../Components/PageHero/FrameworkSplitHero.jsx'
@@ -127,4 +128,72 @@ export default function SpinningPage() {
     <section className="py-5" aria-label="Related pages"><Container><Label>Continue exploring</Label><h2 className="h2 mb-4" style={headingStyle}>Connected Expertise</h2><div className="d-flex flex-wrap gap-3">{related.map(([label, url]) => <Link key={url} to={url} className="btn" style={actionStyle}>{label} →</Link>)}</div></Container></section>
     <EnquiryBanner><Container><Row className="g-4 align-items-center"><Col lg={9}><Label light>Start a conversation</Label><Content item={enquiry} light /></Col><Col lg={3}><Link to="/lets-talk" className="btn" style={{ ...actionStyle, background: '#E8C58E', color: palette.dark }}>{enquiry.action || 'Let’s Talk'} →</Link></Col></Row></Container></EnquiryBanner>
   </main></FrameworkImageContext.Provider>
+=======
+import InnerPage from './InnerPage.jsx'
+
+// Source: existing Sivaraj website. Confirm current facts in the database before publishing
+// names, capacity, dates, certifications, impact statistics or product specifications.
+const config = {
+  "pageCode": "SPINNING",
+  "title": "Spinning",
+  "category": "Framework",
+  "parent": "/framework",
+  "intro": "From selected cotton to finished yarn, explore the connected stages of spinning and quality control.",
+  "sections": [
+    {
+      "code": "PROCESS_FLOW",
+      "title": "Cotton to Yarn, Step by Step",
+      "body": "",
+      "image": false,
+      "type": "process"
+    },
+    {
+      "code": "MACHINERY",
+      "title": "Technology Across the Spinning Floor",
+      "body": "The published infrastructure story describes bale preparation, carding, combing, drawing, roving, ring spinning and winding machinery.",
+      "image": true
+    },
+    {
+      "code": "QUALITY_CONTROL",
+      "title": "Attention at Every Production Stage",
+      "body": "Raw cotton inspection, contamination removal, trained operators and yarn conditioning support the published quality approach.",
+      "image": true
+    },
+    {
+      "code": "CAPABILITIES",
+      "title": "Connected Spinning Capabilities",
+      "body": "Discuss current yarn specifications, available processes and production requirements with our team.",
+      "image": false
+    }
+  ],
+  "process": [
+    "Blow Room",
+    "Carding",
+    "Pre-comber Drawing",
+    "Unilap",
+    "Combing",
+    "Finisher Drawing",
+    "Roving",
+    "Spinning",
+    "Auto-cone Winding",
+    "Yarn Conditioning",
+    "Packing"
+  ],
+  "related": [
+    [
+      "Cotton Yarn",
+      "/goods/cotton-yarn"
+    ],
+    [
+      "Textile",
+      "/enlightenment/textile"
+    ]
+  ],
+  "heroAlt": "Spinning production floor",
+  "introAlt": "Cotton preparation and yarn production"
+}
+
+export default function SpinningPage() {
+  return <InnerPage config={config} />
+>>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
 }

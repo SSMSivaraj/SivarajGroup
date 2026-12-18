@@ -9,12 +9,19 @@ import websiteRoutes from './WebsiteAPI/websiteRoutes.js';
 dotenv.config();
 
 const app = express();
+<<<<<<< HEAD
 const PORT = process.env.PORT || 3003;
 
 // Global Middleware
 const frontendOrigins = (process.env.WEBSITE_FRONTEND_ORIGIN || (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:5173,http://127.0.0.1:5173'))
     .split(',').map(origin => origin.trim()).filter(Boolean);
 app.use(cors({ origin: frontendOrigins, credentials: true }));
+=======
+const PORT = process.env.PORT || 46641;
+
+// Global Middleware
+app.use(cors()); // Allows your Vue.js frontend to talk to this backend
+>>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
 app.use(express.json()); // Allows Express to read incoming JSON data maps
 app.use('/api/website', websiteRoutes);
 
