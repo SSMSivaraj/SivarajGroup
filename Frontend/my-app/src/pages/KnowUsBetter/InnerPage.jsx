@@ -22,9 +22,10 @@ function Specification({ row, product = false }) {
       : <tr key={index}><th scope="row">{line.slice(0, separator)}</th><td>{line.slice(separator + 2)}</td></tr>
   })}</tbody></table></div>
   return <div className="table-responsive"><table className={styles.table}><caption>{row.heading}</caption><thead><tr><th scope="col">{row.section_code === 'APPLICATIONS' ? 'Published detail' : 'Testing / checking'}</th><th scope="col">{row.section_code === 'APPLICATIONS' ? 'Specification' : 'Instrument make'}</th></tr></thead><tbody>{lines.map((line,index) => {
-    const separator = line.includes(' — ') ? ' — ' : ': '
-    const [name,...value] = line.split(separator)
-    return <tr key={index}><th scope="row">{name}</th><td>{value.join(separator) || '—'}</td></tr>
+    const parts = line.split(/\s+(?:—|–|â€”|â€“|: )\s+/)
+    const name = parts.shift()?.trim() || line
+    const value = parts.join(' ').trim()
+    return <tr key={index}><th scope="row">{name}</th><td>{value || 'Instrument make not specified'}</td></tr>
   })}</tbody></table></div>
 }
 function ProductRange({ data, row, config }) {
