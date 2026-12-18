@@ -22,21 +22,15 @@ import CredentialsPage from './pages/CredentialsPage/CredentialsPage.jsx'
 import LogoMarqueePage from './pages/LogoMarqueePage/LogoMarqueePage.jsx'
 import LetsTalkPage from './pages/LetsTalkPage/LetsTalkPage.jsx'
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage.jsx'
-<<<<<<< HEAD
 import { AdminLoginPage, RequireAdmin, WebsiteImagesAdminPage } from './pages/AdminPage/AdminPages.jsx'
-=======
->>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
 
 export default function App() {
   return (
     <Routes>
-<<<<<<< HEAD
       <Route path="admin/login" element={<AdminLoginPage />} />
       <Route element={<RequireAdmin />}>
         <Route path="admin/website-images" element={<WebsiteImagesAdminPage />} />
       </Route>
-=======
->>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
       <Route element={<PublicLayout />}>
         <Route index element={<WelcomeWayPage />} />
         <Route path="know-us-better" element={<Navigate to="/know-us-better/company-profile" replace />} />
@@ -60,13 +54,9 @@ export default function App() {
         <Route path="goods/knitted-fabrics" element={<KnittedFabricsPage />} />
         <Route path="goods/woven-fabrics" element={<WovenFabricsPage />} />
         <Route path="goods/garments" element={<GarmentsPage />} />
-<<<<<<< HEAD
         <Route path="credentials" element={<Navigate to="/credentials/certifications" replace />} />
         <Route path="credentials/certifications" element={<CredentialsPage />} />
         <Route path="credentials/rewards" element={<CredentialsPage rewards />} />
-=======
-        <Route path="credentials" element={<CredentialsPage />} />
->>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
         <Route path="logo-marquee" element={<LogoMarqueePage />} />
         <Route path="lets-talk" element={<LetsTalkPage />} />
         <Route path="*" element={<NotFoundPage />} />

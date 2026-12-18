@@ -1,29 +1,6 @@
-<<<<<<< HEAD
 import heroStyles from '../../Components/PageHero/PageHero.module.css'
 import { Carousel } from 'react-bootstrap'
 import { welcomeWaySlides as slides, welcomeWayImageUrl } from './welcomeWayImages.js'
-=======
-import { Carousel } from 'react-bootstrap'
-import mdImage from '../../assets/slideshow/md-placeholder.png'
-import cottonImage from '../../assets/slideshow/cotton.png'
-import spinningImage from '../../assets/slideshow/spinning-oe.png'
-import weavingImage from '../../assets/slideshow/weaving.png'
-import knittingImage from '../../assets/slideshow/knitting.png'
-import garmentsImage from '../../assets/slideshow/garments-pos.png'
-import homeTextilesImage from '../../assets/slideshow/home-textiles.png'
-
-const fabricImage = `${import.meta.env.VITE_API_BASE_URL || ''}/api/website/page-images/welcome-way/fabric-rolls`
-const slides = [
-  { image: fabricImage, fallback: mdImage, eyebrow: 'Our Fabrics', title: 'Colour, quality and possibilities.', description: 'Discover the textile expertise of Sivaraj Group.', position: 'center' },
-  { image: mdImage, eyebrow: 'Leadership', title: 'A vision woven into every possibility.', description: 'Guiding Sivaraj Group with purpose, progress and enduring values.', position: 'center' },
-  { image: cottonImage, eyebrow: 'Cotton', title: 'Rooted in nature. Refined by expertise.', description: 'Responsible fibre is where our journey begins.', position: 'center' },
-  { image: spinningImage, eyebrow: 'Spinning & OE', title: 'Precision in every strand.', description: 'Advanced spinning technology engineered for consistent quality.', position: 'center' },
-  { image: weavingImage, eyebrow: 'Weaving', title: 'Crafting strength into every weave.', description: 'Modern looms bring performance and possibility together.', position: 'center' },
-  { image: knittingImage, eyebrow: 'Knitting', title: 'Innovation shaped for comfort.', description: 'Fine knitted fabrics made with care, speed and precision.', position: 'center' },
-  { image: garmentsImage, eyebrow: 'Garments & POS', title: 'From thoughtful design to the marketplace.', description: 'Contemporary apparel and retail solutions created to connect.', position: 'center' },
-  { image: homeTextilesImage, eyebrow: 'Home Textiles', title: 'Comfort, beautifully woven.', description: 'Elevated home collections with natural texture and timeless appeal.', position: 'center' },
-]
->>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
 
 export default function WelcomeWayPage() {
   return (
@@ -33,7 +10,6 @@ export default function WelcomeWayPage() {
           <Carousel.Item key={slide.eyebrow}>
             <div style={{ height: 'clamp(480px, calc(100vh - 74px), 760px)', position: 'relative', overflow: 'hidden' }}>
               <img
-<<<<<<< HEAD
                 data-image-page="WELCOME_WAY"
                 data-image-position={slide.sectionCode}
                 src={welcomeWayImageUrl(slide.sectionCode)}
@@ -47,20 +23,6 @@ export default function WelcomeWayPage() {
               <div aria-hidden="true" className={heroStyles.tint} />
             </div>
             <Carousel.Caption className="text-start start-0 end-0 h-100 bottom-0 p-0" style={{ zIndex: 2 }}>
-=======
-                src={slide.image}
-                onError={slide.fallback ? (event) => {
-                  if (event.currentTarget.getAttribute('src') !== slide.fallback) event.currentTarget.src = slide.fallback
-                } : undefined}
-                alt={`${slide.eyebrow} at Sivaraj Group`}
-                className="d-block w-100 h-100"
-                style={{ objectFit: 'cover', objectPosition: slide.position }}
-              />
-              <div aria-hidden="true" className="position-absolute top-0 start-0 w-100 h-100"
-                style={{ background: 'linear-gradient(90deg, rgba(3,35,30,.92) 0%, rgba(3,35,30,.62) 42%, rgba(3,35,30,.08) 78%)' }} />
-            </div>
-            <Carousel.Caption className="text-start start-0 end-0 h-100 bottom-0 p-0">
->>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
               <div className="container-xl h-100 d-flex align-items-center px-4 px-xl-2">
                 <div style={{ maxWidth: 650, paddingBottom: 25 }}>
                   <div className="d-flex align-items-center gap-3 mb-3">

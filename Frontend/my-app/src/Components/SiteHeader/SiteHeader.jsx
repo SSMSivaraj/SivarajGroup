@@ -1,32 +1,12 @@
-<<<<<<< HEAD
 import { navigationGroups } from '../../config/navigation.js'
-=======
->>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
 import { useState } from 'react'
 import { Container, Dropdown, Nav, Navbar } from 'react-bootstrap'
 import { NavLink, useLocation } from 'react-router-dom'
 import logo from '../../assets/sivaraj-spinning-mills-logo.png'
-<<<<<<< HEAD
 import HeaderGraphics from './HeaderGraphics.jsx'
 import graphicsStyles from './HeaderGraphics.module.css'
 
 const colors = { green: '#063F35', gold: '#B88A3B', text: '#1D2926', border: '#E6E2DA' }
-=======
-
-const links = [
-  ['Welcome Way', '/'], ['Know Us Better', '/know-us-better'],
-  ['Enlightenment', '/enlightenment'], ['Framework', '/framework'], ['Goods', '/goods'],
-  ['Credentials', '/credentials'], ['Logo Marquee', '/logo-marquee'],
-]
-const colors = { green: '#063F35', gold: '#B88A3B', text: '#1D2926', border: '#E6E2DA' }
-const dropdowns = {
-  '/know-us-better': [['Company Profile', 'company-profile'], ['Management Team', 'management-team'], ['CSR', 'csr'], ['Global Presence', 'global-presence']],
-  '/enlightenment': [['Textile', 'textile'], ['Education', 'education'], ['Natural Energy', 'natural-energy'], ['Brands', 'brands']],
-  '/framework': [['Spinning', 'spinning'], ['Knitting', 'knitting'], ['Weaving', 'weaving'], ['Garmenting', 'garmenting'], ['Home Textiles', 'home-textiles']],
-  '/goods': [['Cotton Yarn', 'cotton-yarn'], ['Knitted Fabrics', 'knitted-fabrics'], ['Woven Fabrics', 'woven-fabrics'], ['Garments', 'garments']],
-}
-
->>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
 export default function SiteHeader() {
   const { pathname } = useLocation()
   const [dropdownOpen, setDropdownOpen] = useState(null)
@@ -39,24 +19,15 @@ export default function SiteHeader() {
         <Navbar.Brand as={NavLink} to="/" onClick={closeMenu} className="me-auto me-lg-4 py-1">
           <img src={logo} alt="Sivaraj Group" style={{ width: 184, height: 60, objectFit: 'contain' }} />
         </Navbar.Brand>
-<<<<<<< HEAD
         {pathname === '/' && <HeaderGraphics />}
-=======
->>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
         <div className="d-flex d-xl-none align-items-center gap-2">
           <button type="button" aria-label="Search" className="btn border-0 p-2" style={{ color: colors.text }}><SearchIcon /></button>
           <Navbar.Toggle aria-label={expanded ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => { setExpanded((value) => !value); setDropdownOpen(null) }} className="border-0 shadow-none p-2" />
         </div>
-<<<<<<< HEAD
         <Navbar.Collapse className={`pb-3 pb-xl-0 ${pathname === '/' ? graphicsStyles.navigation : ''}`}>
           <Nav className="ms-auto align-items-stretch align-items-xl-center">
             {navigationGroups.map(({ label, path, children }) => children.length ? (
-=======
-        <Navbar.Collapse className="pb-3 pb-xl-0">
-          <Nav className="ms-auto align-items-stretch align-items-xl-center">
-            {links.map(([label, path]) => dropdowns[path] ? (
->>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
               <Dropdown as={Nav.Item} key={path} show={dropdownOpen === path} onToggle={open => setDropdownOpen(open ? path : null)} focusFirstItemOnShow="keyboard"
                 style={{ '--bs-dropdown-link-color': colors.green, '--bs-dropdown-link-hover-color': '#fff', '--bs-dropdown-link-hover-bg': colors.green, '--bs-dropdown-link-active-bg': colors.green }}>
                 <Dropdown.Toggle as="button" type="button" id={`${path.slice(1)}-dropdown`} aria-haspopup="true" aria-expanded={dropdownOpen === path}
@@ -65,13 +36,8 @@ export default function SiteHeader() {
                   {label}
                 </Dropdown.Toggle>
                 <Dropdown.Menu className="shadow-sm rounded-0 p-2" style={{ minWidth: 230, borderColor: colors.border, borderTop: `3px solid ${colors.gold}` }}>
-<<<<<<< HEAD
                   {children.map(({ label: title, path: childPath }) => <Dropdown.Item as={NavLink} key={childPath} to={childPath}
                     className="py-3 px-3" onClick={closeMenu} active={pathname.replace(/\/$/, '') === childPath}>{title}</Dropdown.Item>)}
-=======
-                  {dropdowns[path].map(([title, slug]) => <Dropdown.Item as={NavLink} key={slug} to={path + '/' + slug}
-                    className="py-3 px-3" onClick={closeMenu} active={pathname.replace(/\/$/, '') === path + '/' + slug}>{title}</Dropdown.Item>)}
->>>>>>> 5e238cddc921d19e2bc2e6fd1ca99256ceb785cb
                 </Dropdown.Menu>
               </Dropdown>
             ) : (
