@@ -43,6 +43,11 @@
 .reviewedPages .catalogue span { padding: .8rem .25rem 0; }
 .reviewedPages .table { min-width: 0; table-layout: fixed; }
 .reviewedPages .table tbody th { width: 38%; }
+.certifications .table { min-width: 0; table-layout: fixed; }
+.certifications .table caption { caption-side: top; text-align: left; color: #063f35; font-weight: 600; }
+.certifications .table th, .certifications .table td { overflow-wrap: anywhere; }
+.certifications .table tbody th { width: 42%; }
+.certifications .table tbody tr:nth-child(even) { background: #fff; }
 @media (max-width: 575px) {
   .reviewedPages .table th, .reviewedPages .table td { padding: .75rem .5rem; }
 }

@@ -21,8 +21,8 @@ function Specification({ row, product = false }) {
       ? <tr key={index}><td colSpan={2}>{line}</td></tr>
       : <tr key={index}><th scope="row">{line.slice(0, separator)}</th><td>{line.slice(separator + 2)}</td></tr>
   })}</tbody></table></div>
-  return <div className="table-responsive"><table className={styles.table}><caption>{row.heading}</caption><thead><tr><th scope="col">{row.section_code === 'APPLICATIONS' ? 'Published detail' : 'Testing / checking'}</th><th scope="col">{row.section_code === 'APPLICATIONS' ? 'Specification' : 'Instrument make'}</th></tr></thead><tbody>{lines.map((line,index) => {
-    const parts = line.split(/\s+(?:—|–|â€”|â€“|: )\s+/)
+  return <div className="table-responsive"><table className={styles.table}><caption>{row.section_code === 'QUALITY_SYSTEMS' ? 'Laboratory testing and instrument list' : row.heading}</caption><thead><tr><th scope="col">{row.section_code === 'APPLICATIONS' ? 'Published detail' : 'Testing / checking'}</th><th scope="col">{row.section_code === 'APPLICATIONS' ? 'Specification' : 'Instrument make'}</th></tr></thead><tbody>{lines.map((line,index) => {
+    const parts = line.split(/\s+(?:\u2014|\u2013)\s+|:\s*/)
     const name = parts.shift()?.trim() || line
     const value = parts.join(' ').trim()
     return <tr key={index}><th scope="row">{name}</th><td>{value || 'Instrument make not specified'}</td></tr>
@@ -46,7 +46,7 @@ function Page({ config }) {
   const primary = primaryImagePositions[data.page] || {}
   const contentCodes = new Set(data.rows.map(row => row.section_code))
   const documentSlots = Object.keys(data.images).filter(code => imageSlot(data.page,code) && !contentCodes.has(code) && /^(CERTIFICATE_|REWARD_GALLERY)/.test(code))
-  return <main className={`${styles.page} ${config.category === 'Goods' ? styles.goods : ''} ${scopedPresentation ? styles.reviewedPages : ''}`} aria-busy={data.loading}>
+  return <main className={`${styles.page} ${config.category === 'Goods' ? styles.goods : ''} ${scopedPresentation ? styles.reviewedPages : ''} ${config.pageCode === 'CREDENTIALS_CERTIFICATIONS' ? styles.certifications : ''}`} aria-busy={data.loading}>
     <PageHero pageCode={data.page} src={metadata ? imageUrl(data.page,'PAGE_HERO',metadata) : undefined} alt={metadata?.alt_text || `${config.title} at Sivaraj Group`}><Container><div className={styles.heroCopy}>
       <nav aria-label="Breadcrumb"><Link to="/">Home</Link> / <Link to={group.path}>{group.label}</Link> / <span aria-current="page">{config.title}</span></nav>
       <p className={styles.label}>{group.label}</p><h1>{config.title}</h1>{hero?.heading && hero.heading !== config.title && <p>{hero.heading}</p>}{hero?.subheading && <p>{hero.subheading}</p>}<Copy text={hero?.body_content} />{hero?.button_text && <Action url={hero.button_url}>{hero.button_text}</Action>}
